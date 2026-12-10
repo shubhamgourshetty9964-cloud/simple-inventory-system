@@ -1,0 +1,31 @@
+{
+  "name": "simple-inventory-system",
+  "version": "1.0.0",
+  "description": "A beginner-friendly, full-stack Inventory Management System built with Node.js, Express, MySQL, Bootstrap 5, and Font Awesome.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "setup-db": "node database/setup.js"
+  },
+  "keywords": [
+    "inventory-management",
+    "nodejs",
+    "express",
+    "mysql",
+    "bootstrap5",
+    "mini-project"
+  ],
+  "author": "Shubham",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "mysql2": "^3.11.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
