@@ -189,14 +189,14 @@ Open your browser and visit: `http://localhost:3000`
 
 > **Note:** GitHub (and GitHub Pages) only hosts static files and source code—it cannot run a Node.js backend or MySQL database. To get a permanent, always-running public URL, deploy this repository to a cloud host with a hosted MySQL database:
 
-### Recommended Free / Student Stack (Render + Aiven / TiDB Cloud MySQL)
-1. **Create a Cloud MySQL Database** (e.g., on [Aiven](https://aiven.io/) or [TiDB Cloud](https://tidbcloud.com/)).
-2. **Import the Schema & Sample Data** by running `database/schema.sql` and `database/seed.sql` against your cloud MySQL instance (or run `npm run setup-db` with your cloud credentials in `.env`).
-3. **Deploy the Node.js App on [Render](https://render.com/) (or [Railway](https://railway.app/)):**
-   - Connect your GitHub repository: `shubhamgourshetty9964-cloud/simple-inventory-system`
-   - **Build Command:** `npm install`
-   - **Start Command:** `npm start`
-   - **Environment Variables:**
+### Option A: Deploy on Vercel (Connected to GitHub)
+This repo includes [vercel.json](vercel.json), [api/index.js](api/index.js), and MySQL-backed sessions (`express-mysql-session`) so it works out of the box on Vercel:
+1. **Create a Cloud MySQL Database** (e.g., free tier on [TiDB Cloud](https://tidbcloud.com/) or [Aiven](https://aiven.io/)).
+2. **Import the Schema & Sample Data** by executing `database/schema.sql` and `database/seed.sql` in your cloud MySQL SQL editor (or running `npm run setup-db` with your cloud DB values in `.env`).
+3. **Import into [Vercel](https://vercel.com/new):**
+   - Click **Add New -> Project** and import `shubhamgourshetty9964-cloud/simple-inventory-system` from GitHub.
+   - Leave **Framework Preset** as **Other** (root directory `.`).
+   - Add **Environment Variables**:
      - `NODE_ENV=production`
      - `DB_HOST=<your-cloud-mysql-host>`
      - `DB_PORT=<your-cloud-mysql-port>`
@@ -205,7 +205,11 @@ Open your browser and visit: `http://localhost:3000`
      - `DB_NAME=inventory_db`
      - `DB_SSL=true`
      - `SESSION_SECRET=<long-random-secret>`
-4. Once deployed, paste your live URL (e.g., `https://simple-inventory-system.onrender.com`) at the top of this `README.md`.
+   - Click **Deploy** to get your live `https://<your-project>.vercel.app` link.
+
+### Option B: Deploy on Render / Railway
+1. Use the same Cloud MySQL database and environment variables above.
+2. Connect `shubhamgourshetty9964-cloud/simple-inventory-system` with **Build Command:** `npm install` and **Start Command:** `npm start`.
 
 ---
 

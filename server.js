@@ -1,6 +1,7 @@
 const path = require('path');
 const express = require('express');
 const session = require('express-session');
+const MySQLStore = require('express-mysql-session')(session);
 require('dotenv').config();
 
 const { pool, ensureDefaultUsers } = require('./config/db');
@@ -14,9 +15,30 @@ const reportRoutes = require('./routes/reportRoutes');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
+const isProduction = process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL);
 
-if (process.env.NODE_ENV === 'production') {
+if (isProduction) {
     app.set('trust proxy', 1);
+}
+
+const sessionStore = new MySQLStore(
+    {
+        clearExpired: !process.env.VERCEL,
+        createDatabaseTable: true,
+        endConnectionOnClose: false
+    },
+    pool
+);
+
+let dbReadyPromise = null;
+function ensureAppReady() {
+    if (!dbReadyPromise) {
+        dbReadyPromise = ensureDefaultUsers().catch((err) => {
+            dbReadyPromise = null;
+            throw err;
+        });
+    }
+    return dbReadyPromise;
 }
 
 // ----------------------------------------------------------------------------
@@ -28,13 +50,14 @@ app.use(express.urlencoded({ extended: true }));
 app.use(
     session({
         name: 'ims.sid',
+        store: sessionStore,
         secret: process.env.SESSION_SECRET || 'dev_inventory_secret_change_in_production',
         resave: false,
         saveUninitialized: false,
         cookie: {
             httpOnly: true,
             sameSite: 'lax',
-            secure: process.env.NODE_ENV === 'production',
+            secure: isProduction,
             maxAge: 1000 * 60 * 60 * 8 // 8 hours
         }
     })
@@ -72,7 +95,14 @@ app.get('/api/health', async (req, res) => {
     }
 });
 
-app.use('/api/auth', authRoutes);
+app.use('/api/auth', async (req, res, next) => {
+    try {
+        await ensureAppReady();
+        next();
+    } catch (err) {
+        next(err);
+    }
+}, authRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/categories', categoryRoutes);
@@ -129,4 +159,8 @@ async function startServer() {
     }
 }
 
-startServer();
+if (require.main === module) {
+    startServer();
+}
+
+module.exports = app;
