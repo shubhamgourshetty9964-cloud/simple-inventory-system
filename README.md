@@ -2,6 +2,10 @@
 
 A full-stack, beginner-friendly web-based **Inventory Management System** designed for small businesses, retail shops, and organizations to manage products, suppliers, categories, stock movements, low-stock alerts, and CSV reports.
 
+- **GitHub Repository:** [https://github.com/shubhamgourshetty9964-cloud/simple-inventory-system](https://github.com/shubhamgourshetty9964-cloud/simple-inventory-system)
+- **Local App URL:** `http://localhost:3000` (when running locally)
+- **24/7 Live Demo URL:** *Not deployed yet — see [24/7 Cloud Deployment](#247-cloud-deployment-always-running-link) below to host on Render / Railway.*
+
 ---
 
 ## Project Overview
@@ -124,7 +128,7 @@ simple-inventory-system/
 
 ### 1. Clone the Repository
 ```bash
-git clone <your-github-repo-url>
+git clone https://github.com/shubhamgourshetty9964-cloud/simple-inventory-system.git
 cd simple-inventory-system
 ```
 
@@ -178,6 +182,30 @@ Open your browser and visit: `http://localhost:3000`
 | :--- | :--- | :--- |
 | **Admin** | `admin` | `admin123` |
 | **Staff** | `staff` | `staff123` |
+
+---
+
+## 24/7 Cloud Deployment (Always-Running Link)
+
+> **Note:** GitHub (and GitHub Pages) only hosts static files and source code—it cannot run a Node.js backend or MySQL database. To get a permanent, always-running public URL, deploy this repository to a cloud host with a hosted MySQL database:
+
+### Recommended Free / Student Stack (Render + Aiven / TiDB Cloud MySQL)
+1. **Create a Cloud MySQL Database** (e.g., on [Aiven](https://aiven.io/) or [TiDB Cloud](https://tidbcloud.com/)).
+2. **Import the Schema & Sample Data** by running `database/schema.sql` and `database/seed.sql` against your cloud MySQL instance (or run `npm run setup-db` with your cloud credentials in `.env`).
+3. **Deploy the Node.js App on [Render](https://render.com/) (or [Railway](https://railway.app/)):**
+   - Connect your GitHub repository: `shubhamgourshetty9964-cloud/simple-inventory-system`
+   - **Build Command:** `npm install`
+   - **Start Command:** `npm start`
+   - **Environment Variables:**
+     - `NODE_ENV=production`
+     - `DB_HOST=<your-cloud-mysql-host>`
+     - `DB_PORT=<your-cloud-mysql-port>`
+     - `DB_USER=<your-cloud-mysql-user>`
+     - `DB_PASSWORD=<your-cloud-mysql-password>`
+     - `DB_NAME=inventory_db`
+     - `DB_SSL=true`
+     - `SESSION_SECRET=<long-random-secret>`
+4. Once deployed, paste your live URL (e.g., `https://simple-inventory-system.onrender.com`) at the top of this `README.md`.
 
 ---
 
